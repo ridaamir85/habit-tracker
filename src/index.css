@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #f5f4f2;
+    color: #1a1a1a;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { height: 4px; width: 4px; }
+  ::-webkit-scrollbar-track { background: #f0eeeb; }
+  ::-webkit-scrollbar-thumb { background: #d0cdc8; border-radius: 2px; }
+}
+
+@layer components {
+  .cell-base {
+    @apply aspect-square flex items-center justify-center rounded-lg border border-gray-200 transition-all duration-150 cursor-pointer select-none;
+    min-height: 36px;
+  }
+  .cell-base:hover:not(.cell-future) {
+    @apply border-brand-200 bg-brand-50;
+  }
+  .cell-checked {
+    @apply bg-brand-400 border-brand-400 text-white;
+  }
+  .cell-today {
+    @apply border-brand-200 bg-brand-50;
+  }
+  .cell-today.cell-checked {
+    @apply bg-brand-400 border-brand-400;
+  }
+  .cell-future {
+    @apply opacity-30 cursor-not-allowed;
+  }
+  .habit-row {
+    @apply flex items-center gap-2 sm:gap-3 py-2 px-4 border-b border-gray-100 last:border-0 transition-colors hover:bg-gray-50;
+  }
+  .habit-row:hover .delete-btn {
+    @apply opacity-100;
+  }
+}
